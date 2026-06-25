@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>林晓晨 · AI 训练师</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:    #E8F1F8;  /* Van Gogh Almond Blossom sky */
+  --surf:  #FFFFFF;
+  --s2:    #DCE9F4;
+  --text:  #1C1208;  /* dark branch warm */
+  --muted: #6A5848;
+  --sky:   #4888B4;  /* painting sky blue */
+  --skyl:  #BAD4E8;
+  --skyxl: #E4EEF6;
+  --pink:  #CC8090;  /* blossom petal */
+  --pinkl: #EABCC0;
+  --pxl:   #FAF2F4;
+  --br:    #2C1608;  /* branch dark */
+  --brm:   #6A3C1C;
+  --bord:  #B8CCDC;
+  --b2:    #94AEBF;
+  --gold:  #F5D870;  /* flower center */
+  --disp:  'Cormorant Garamond',Georgia,serif;
+  --body:  'Plus Jakarta Sans','Noto Sans SC',system-ui,sans-serif;
+  --mono:  'JetBrains Mono',monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--body);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--skyl);border-radius:99px}
+
+#prog{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--br),var(--pink));z-index:999;border-radius:0 2px 2px 0;transition:width .1s}
+
+nav{position:sticky;top:0;z-index:100;background:rgba(232,241,248,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--bord)}
+.nav-in{max-width:1080px;margin:0 auto;padding:0 44px;height:60px;display:flex;justify-content:space-between;align-items:center}
+.nav-logo{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-size:18px;font-weight:500;color:var(--br);letter-spacing:.02em}
+.nav-ul{display:flex;gap:4px;list-style:none}
+.nav-ul a{font-size:14px;font-weight:500;color:var(--muted);padding:6px 15px;border-radius:99px;transition:background .2s,color .2s}
+.nav-ul a:hover,.nav-ul a.act{background:var(--pxl);color:var(--br)}
+
+.wrap{max-width:1080px;margin:0 auto;padding:0 44px}
+section{padding:84px 0}
+.s-sep{border-top:1px solid var(--bord)}
+
+.s-label{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--sky);margin-bottom:10px}
+.s-h{font-family:var(--disp);font-size:clamp(28px,3.8vw,42px);font-weight:500;line-height:1.18;letter-spacing:-.01em;margin-bottom:44px}
+.s-h .lt{font-style:italic;font-weight:400;color:var(--muted)}
+
+/* HERO */
+.hero{padding:68px 0 80px;position:relative;overflow:hidden}
+.hero{background:linear-gradient(160deg,#DEEAF5 0%,var(--bg) 60%)}
+.hero-grid{display:grid;grid-template-columns:1fr 310px;gap:52px;align-items:center;position:relative;z-index:1}
+
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.75);color:var(--br);font-size:13px;font-weight:600;padding:6px 16px;border-radius:99px;border:1px solid var(--bord);margin-bottom:20px;opacity:0;animation:hi .5s ease .1s forwards}
+.bdot{width:7px;height:7px;background:var(--pink);border-radius:50%;animation:blink 2s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.7)}}
+
+.hero h1{font-family:var(--disp);font-size:clamp(40px,6.5vw,72px);font-weight:500;letter-spacing:-.02em;line-height:1.04;margin-bottom:18px;opacity:0;animation:hi .7s ease .3s forwards}
+.hero h1 .ac{color:var(--sky);font-style:italic}
+.hero-sub{font-size:17px;color:var(--muted);font-weight:400;max-width:460px;line-height:1.82;margin-bottom:32px;opacity:0;animation:hi .7s ease .5s forwards}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;opacity:0;animation:hi .6s ease .7s forwards}
+.hero-art{opacity:0;animation:hi .8s ease .9s forwards;display:flex;justify-content:center}
+
+@keyframes hi{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+.btn-a{display:inline-flex;align-items:center;gap:8px;background:var(--br);color:#fff;font-size:14px;font-weight:600;padding:12px 26px;border-radius:99px;font-family:var(--body);transition:background .25s,transform .2s,box-shadow .25s}
+.btn-a:hover{background:#1A0C04;transform:translateY(-2px);box-shadow:0 8px 24px rgba(44,22,8,.3)}
+.btn-b{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.8);color:var(--br);font-size:14px;font-weight:600;padding:12px 26px;border-radius:99px;border:1.5px solid var(--bord);font-family:var(--body);transition:border-color .25s,transform .2s,box-shadow .25s}
+.btn-b:hover{border-color:var(--pink);transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.07)}
+
+/* ALMOND BLOSSOM SVG ANIMATIONS */
+.b-branch{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:2000;stroke-dashoffset:2000;animation:draw 2s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.bi{transform-box:fill-box;transform-origin:50% 50%;transform:scale(0);animation:bloom .5s cubic-bezier(.34,1.56,.64,1) forwards}
+@keyframes bloom{to{transform:scale(1)}}
+
+/* scroll hint */
+.scroll-hint{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:5px;opacity:0;animation:hi .5s ease 2.2s forwards}
+.scroll-hint span{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.arr-dn{animation:dn 1.8s ease-in-out infinite}
+@keyframes dn{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+
+/* ABOUT */
+.about-inner{max-width:700px}
+.about-inner p{font-size:17px;color:var(--muted);line-height:1.88;margin-bottom:18px}
+.about-inner p strong{color:var(--text);font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:36px}
+.stat{background:rgba(255,255,255,.8);border:1.5px solid var(--bord);border-radius:16px;padding:20px 22px;backdrop-filter:blur(8px);transition:border-color .25s,transform .25s,box-shadow .25s}
+.stat:hover{border-color:var(--pink);transform:translateY(-3px);box-shadow:0 8px 24px rgba(204,128,144,.15)}
+.stat-n{font-family:var(--disp);font-size:34px;font-weight:500;color:var(--sky);letter-spacing:-.02em;line-height:1}
+.stat-l{font-size:13px;color:var(--muted);margin-top:5px;font-weight:500}
+
+/* METHODS */
+.m-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.m-card{background:rgba(255,255,255,.82);border:1.5px solid var(--bord);border-radius:18px;padding:26px 24px;position:relative;overflow:hidden;transition:border-color .3s,transform .3s,box-shadow .3s;backdrop-filter:blur(6px)}
+.m-card .cb{position:absolute;bottom:-14px;right:-14px;opacity:.07;pointer-events:none}
+.m-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(72,136,180,.05) 0%,transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
+.m-card:hover{border-color:var(--pinkl);transform:translateY(-4px);box-shadow:0 12px 32px rgba(204,128,144,.15)}
+.m-card:hover::before{opacity:1}
+.m-icon{font-size:26px;margin-bottom:14px;display:block;transition:transform .3s}
+.m-card:hover .m-icon{transform:scale(1.1) rotate(-4deg)}
+.m-code{font-family:var(--mono);font-size:13px;font-weight:500;color:var(--sky);background:var(--skyxl);padding:3px 10px;border-radius:6px;display:inline-block;margin-bottom:8px;border:1px solid var(--skyl)}
+.m-name{font-family:var(--disp);font-size:18px;font-weight:500;margin-bottom:10px}
+.m-desc{font-size:14px;color:var(--muted);line-height:1.75}
+.m-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+.m-tag{font-size:11px;font-weight:600;padding:4px 11px;border-radius:99px;background:var(--pxl);color:var(--muted);border:1px solid var(--bord);opacity:0;transform:scale(.9);transition:opacity .3s,transform .3s,background .2s,color .2s}
+.m-card.on .m-tag{opacity:1;transform:scale(1)}
+.m-card.on .m-tag:nth-child(1){transition-delay:.05s}
+.m-card.on .m-tag:nth-child(2){transition-delay:.12s}
+.m-card.on .m-tag:nth-child(3){transition-delay:.19s}
+.m-tag:hover{background:var(--pinkl);color:var(--br);border-color:var(--pink)}
+
+/* WORKFLOW */
+.wf-steps{display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative}
+.wf-steps::before{content:'';position:absolute;top:28px;left:10%;right:10%;height:1.5px;background:linear-gradient(90deg,var(--skyl),var(--pinkl),var(--skyl));z-index:0}
+.wf-step{display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;z-index:1;padding:0 8px}
+.wf-dot{width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.85);border:1.5px solid var(--bord);display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:14px;transition:border-color .3s,transform .3s,box-shadow .3s}
+.wf-step:hover .wf-dot{border-color:var(--pink);transform:scale(1.1);box-shadow:0 4px 16px rgba(204,128,144,.2)}
+.wf-label{font-family:var(--disp);font-size:15px;font-weight:500;margin-bottom:4px}
+.wf-sub{font-size:12px;color:var(--muted);line-height:1.5}
+
+/* BLOSSOM DIVIDER */
+.blossom-div{display:flex;align-items:center;justify-content:center;padding:4px 0 52px;opacity:.75}
+
+/* CONTACT */
+.contact-box{background:rgba(255,255,255,.8);border:1.5px solid var(--bord);border-radius:24px;padding:56px;text-align:center;max-width:600px;margin:0 auto;backdrop-filter:blur(8px);transition:box-shadow .3s,border-color .3s}
+.contact-box:hover{border-color:var(--pinkl);box-shadow:0 12px 40px rgba(44,22,8,.08)}
+.c-orn{display:flex;justify-content:center;margin-bottom:22px}
+.contact-box h2{font-family:var(--disp);font-size:34px;font-weight:500;letter-spacing:-.01em;margin-bottom:12px}
+.contact-box p{color:var(--muted);font-size:15px;line-height:1.8;max-width:400px;margin:0 auto 32px}
+.c-links{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.c-link{display:inline-flex;align-items:center;gap:8px;background:var(--pxl);border:1.5px solid var(--bord);border-radius:99px;padding:9px 20px;font-size:14px;font-weight:600;color:var(--text);transition:all .25s}
+.c-link:hover{background:var(--pinkl);border-color:var(--pink);color:var(--br);transform:translateY(-2px);box-shadow:0 4px 14px rgba(204,128,144,.2)}
+
+footer{border-top:1px solid var(--bord);padding:28px 0}
+.foot-in{max-width:1080px;margin:0 auto;padding:0 44px;display:flex;justify-content:space-between;align-items:center}
+.foot-l{font-family:var(--disp);font-size:15px;font-weight:500;color:var(--br);display:flex;align-items:center;gap:10px}
+.foot-r{font-size:13px;color:var(--muted)}
+
+.fu{opacity:0;transform:translateY(24px);transition:opacity .65s ease,transform .65s ease}
+.fu.on{opacity:1;transform:none}
+.fu.d1{transition-delay:.08s}.fu.d2{transition-delay:.16s}.fu.d3{transition-delay:.24s}
+
+@media(max-width:800px){
+  .nav-in,.foot-in{padding:0 20px}.nav-ul{display:none}
+  .wrap{padding:0 20px}
+  section{padding:60px 0}
+  .hero{padding:56px 0 68px}
+  .hero-grid{grid-template-columns:1fr;gap:28px}
+  .hero-art{order:-1}
+  .m-grid{grid-template-columns:1fr 1fr}
+  .wf-steps{grid-template-columns:1fr;gap:20px}
+  .wf-steps::before{display:none}
+  .wf-step{flex-direction:row;text-align:left;gap:16px}
+  .wf-dot{flex-shrink:0}
+  .stats{grid-template-columns:repeat(3,1fr)}
+  .contact-box{padding:36px 24px}
+  .foot-in{flex-direction:column;gap:8px;text-align:center}
+}
+@media(max-width:520px){.m-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+
+<nav>
+  <div class="nav-in">
+    <div class="nav-logo">
+      <!-- small blossom in nav logo -->
+      <svg width="18" height="18" viewBox="-9 -9 18 18" fill="none">
+        <ellipse transform="rotate(0)"   cx="0" cy="-5.5" rx="3" ry="4.5" fill="#EABCC0" stroke="#CC8090" stroke-width=".4"/>
+        <ellipse transform="rotate(72)"  cx="0" cy="-5.5" rx="3" ry="4.5" fill="#F4D0D4" stroke="#CC8090" stroke-width=".4"/>
+        <ellipse transform="rotate(144)" cx="0" cy="-5.5" rx="3" ry="4.5" fill="#EABCC0" stroke="#CC8090" stroke-width=".4"/>
+        <ellipse transform="rotate(216)" cx="0" cy="-5.5" rx="3" ry="4.5" fill="#F4D0D4" stroke="#CC8090" stroke-width=".4"/>
+        <ellipse transform="rotate(288)" cx="0" cy="-5.5" rx="3" ry="4.5" fill="#EABCC0" stroke="#CC8090" stroke-width=".4"/>
+        <circle r="2.2" fill="#F5D870"/>
+      </svg>
+      林晓晨
+    </div>
+    <ul class="nav-ul">
+      <li><a href="#about" data-s="about">关于</a></li>
+      <li><a href="#methods" data-s="methods">方法论</a></li>
+      <li><a href="#workflow" data-s="workflow">工作流</a></li>
+      <li><a href="#contact" data-s="contact">联系</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="wrap">
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid">
+    <div>
+      <div class="hero-eyebrow"><span class="bdot"></span>资深 AI 训练师 · 开放合作</div>
+      <h1>让模型<span class="ac">真正理解</span><br>人类的意图</h1>
+      <p class="hero-sub">从数据标注、监督微调到强化学习对齐，我深度参与大语言模型训练的全链路，致力于让 AI 更安全、更有用、更可信赖。</p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn-a">联系合作 →</a>
+        <a href="#methods" class="btn-b">了解方法论</a>
+      </div>
+    </div>
+
+    <!-- ALMOND BLOSSOM LINE ART — inspired by Van Gogh, original SVG -->
+    <div class="hero-art">
+      <svg width="300" height="360" viewBox="0 0 300 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+
+        <!-- BRANCHES (draw themselves on load) -->
+        <!-- Main branch -->
+        <path class="b-branch" d="M 15,360 C 40,310 78,255 118,200 C 148,158 180,112 210,68" stroke="#2C1608" stroke-width="3.5" style="animation-duration:1.6s"/>
+        <!-- Branch left -->
+        <path class="b-branch" d="M 88,248 C 66,218 46,185 36,152" stroke="#2C1608" stroke-width="2.5" style="animation-duration:1.1s;animation-delay:.3s"/>
+        <!-- Branch right -->
+        <path class="b-branch" d="M 164,152 C 190,132 220,110 244,84" stroke="#2C1608" stroke-width="2.2" style="animation-duration:1.1s;animation-delay:.35s"/>
+        <!-- Branch tip right -->
+        <path class="b-branch" d="M 210,68 C 226,50 248,32 264,18" stroke="#2C1608" stroke-width="1.8" style="animation-duration:.9s;animation-delay:.55s"/>
+        <!-- Small branch from left -->
+        <path class="b-branch" d="M 88,248 C 72,228 56,208 46,188" stroke="#4A2810" stroke-width="1.6" style="animation-duration:.8s;animation-delay:.4s"/>
+        <!-- Twig top -->
+        <path class="b-branch" d="M 210,68 C 196,55 188,44 184,34" stroke="#4A2810" stroke-width="1.4" style="animation-duration:.7s;animation-delay:.65s"/>
+        <!-- Small right twig -->
+        <path class="b-branch" d="M 244,84 C 256,72 270,62 278,52" stroke="#4A2810" stroke-width="1.3" style="animation-duration:.7s;animation-delay:.7s"/>
+
+        <!-- BLOSSOMS (bloom after branches draw) -->
+
+        <!-- Blossom 1 — main tip (210,64) -->
+        <g transform="translate(210,64)"><g class="bi" style="animation-delay:1.30s">
+          <ellipse transform="rotate(0)"   cx="0" cy="-9" rx="5"   ry="7.5" fill="#FAF0F2" stroke="#CC8090" stroke-width=".5"/>
+          <ellipse transform="rotate(72)"  cx="0" cy="-9" rx="5"   ry="7.5" fill="#F4E4E8" stroke="#CC8090" stroke-width=".5"/>
+          <ellipse transform="rotate(144)" cx="0" cy="-9" rx="5"   ry="7.5" fill="#FAF0F2" stroke="#CC8090" stroke-width=".5"/>
+          <ellipse transform="rotate(216)" cx="0" cy="-9" rx="5"   ry="7.5" fill="#F4E4E8" stroke="#CC8090" stroke-width=".5"/>
+          <ellipse transform="rotate(288)" cx="0" cy="-9" rx="5"   ry="7.5" fill="#FAF0F2" stroke="#CC8090" stroke-width=".5"/>
+          <line transform="rotate(0)"   y1="-3" y2="-12" stroke="#CC8090" stroke-width=".6" stroke-linecap="round"/>
+          <line transform="rotate(45)"  y1="-3" y2="-11" stroke="#CC8090" stroke-width=".6" stroke-linecap="round"/>
+          <line transform="rotate(90)"  y1="-3" y2="-12" stroke="#CC8090" stroke-width=".6" stroke-linecap="round"/>
+          <line transform="rotate(135)" y1="-3" y2="-11" stroke="#CC8090" stroke-width=".6" stroke-linecap="round"/>
+          <line transform="rotate(180)" y1="-3" y2="-12" stroke="#CC8090" stroke-width=".6" stroke-linecap="round"/>
+          <line transform="rotate(225)" y1="-3" y2="-11" stroke="#CC8090" stroke-width=".6" stroke-linecap="round"/>
+          <line transform="rotate(270)" y1="-3" y2="-12" stroke="#CC8090" stroke-width=".6" stroke-linecap="round"/>
+          <line transform="rotate(315)" y1="-3" y2="-11" stroke="#CC8090" stroke-width=".6" stroke-linecap="round"/>
+          <circle r="3.5" fill="#F5D870"/><circle r="1.8" fill="#D4A840"/>
+        </g></g>
+
+        <!-- Blossom 2 — right tip (264,14) -->
+        <g transform="translate(264,14)"><g class="bi" style="animation-delay:1.42s">
+          <ellipse transform="rotate(15)"  cx="0" cy="-8" rx="4.5" ry="7" fill="#FAF0F2" stroke="#CC8090" stroke-width=".5"/>
+          <ellipse transform="rotate(87)"  cx="0" cy="-8" rx="4.5" ry="7" fill="#F4E4E8" stroke="#CC8090" stroke-width=".5"/>
+          <ellipse transform="rotate(159)" cx="0" cy="-8" rx="4.5" ry="7" fill="#FAF0F2" stroke="#CC8090" stroke-width=".5"/>
+          <ellipse transform="rotate(231)" cx="0" cy="-8" rx="4.5" ry="7" fill="#F4E4E8" stroke="#CC8090" stroke-width=".5"/>
+          <ellipse transform="rotate(303)" cx="0" cy="-8" rx="4.5" ry="7" fill="#FAF0F2" stroke="#CC8090" stroke-width=".5"/>
+          <line transform="rotate(15)"  y1="-3" y2="-11" stroke="#CC8090" stroke-width=".55" stroke-linecap="round"/>
+          <line transform="rotate(87)"  y1="-3" y2="-11" stroke="#CC8090" stroke-width=".55" stroke-linecap="round"/>
+          <line transform="rotate(159)" y1="-3" y2="-11" stroke="#CC8090" stroke-width=".55" stroke-linecap="round"/>
+          <line transform="rotate(231)" y1="-3" y2="-11" stroke="#CC8090" stroke-width=".55" stroke-linecap="round"/>
+          <line transform="rotate(303)" y1="-3" y2="-11" stroke="#CC8090" stroke-width=".55" stroke-linecap="round"/>
+          <circle r="3" fill="#F5D870"/><circle r="1.5" fill="#D4A840"/>
+        </g></g>
+
+        <!-- Blossom 3 — branch right tip (244,80) -->
+        <g transform="translate(244,80)"><g class="bi" style="animation-delay:1.50s">
+          <ellipse transform="rotate(30)"  cx="0" cy="-9" rx="5" ry="7.5" fill="#F4E4E8" stroke="#CC8090" stroke-width=".5"/>
+          <ellipse transform="rotate(102)" cx="0" cy="-9" rx="5" ry="7.5" fill="#FAF0F2" stroke="#CC8090" stroke-width=".5"/>
+          <ellipse transform="rotate(174)" cx="0" cy="-9" rx="5" ry="7.5" fill="#F4E4E8" stroke="#CC8090" stroke-width=".5"/>
+          <ellipse transform="rotate(246)" cx="0" cy="-9" rx="5" ry="7.5" fill="#FAF0F2" stroke="#CC8090" stroke-width=".5"/>
+          <ellipse transform="rotate(318)" cx="0" cy="-9" rx="5" ry="7.5" fill="#F4E4E8" stroke="#CC8090" stroke-width=".5"/>
+          <line transform="rotate(30)"  y1="-3" y2="-12" stroke="#CC8090" stroke-width=".6" stroke-linecap="round"/>
+          <line transform="rotate(102)" y1="-3" y2="-12" stroke="#CC8090" stroke-width=".6" stroke-linecap="round"/>
+          <line transform="rotate(174)" y1="-3" y2="-12" stroke="#CC8090" stroke-width=".6" stroke-linecap="round"/>
+          <line transform="rotate(246)" y1="-3" y2="-12" stroke="#CC8090" stroke-width=".6" stroke-linecap="round"/>
+          <line transform="rotate(318)" y1="-3" y2="-12" stroke="#CC8090" stroke-width=".6" stroke-linecap="round"/>
+          <circle r="3.5" fill="#F5D870"/><circle r="1.8" fill="#D4A840"/>
+        </g></g>
+
+        <!-- Blossom 4 — branch left tip (36,148) -->
+        <g transform="translate(36,148)"><g class="bi" style="animation-delay:1.56s">
+          <ellipse transform="rotate(10)"  cx="0" cy="-9" rx="5" ry="7.5" fill="#FAF0F2" stroke="#CC8090" stroke-width=".5"/>
+          <ellipse transform="rotate(82)"  cx="0" cy="-9" rx="5" ry="7.5" fill="#F4E4E8" stroke="#CC8090" stroke-width=".5"/>
+          <ellipse transform="rotate(154)" cx="0" cy="-9" rx="5" ry="7.5" fill="#FAF0F2" stroke="#CC8090" stroke-width=".5"/>
+          <ellipse transform="rotate(226)" cx="0" cy="-9" rx="5" ry="7.5" fill="#F4E4E8" stroke="#CC8090" stroke-width=".5"/>
+          <ellipse transform="rotate(298)" cx="0" cy="-9" rx="5" ry="7.5" fill="#FAF0F2" stroke="#CC8090" stroke-width=".5"/>
+          <line transform="rotate(10)"  y1="-3" y2="-12" stroke="#CC8090" stroke-width=".6" stroke-linecap="round"/>
+          <line transform="rotate(82)"  y1="-3" y2="-12" stroke="#CC8090" stroke-width=".6" stroke-linecap="round"/>
+          <line transform="rotate(154)" y1="-3" y2="-12" stroke="#CC8090" stroke-width=".6" stroke-linecap="round"/>
+          <line transform="rotate(226)" y1="-3" y2="-12" stroke="#CC8090" stroke-width=".6" stroke-linecap="round"/>
+          <line transform="rotate(298)" y1="-3" y2="-12" stroke="#CC8090" stroke-width=".6" stroke-linecap="round"/>
+          <circle r="3.5" fill="#F5D870"/><circle r="1.8" fill="#D4A840"/>
+        </g></g>
+
+        <!-- Blossom 5 — small branch tip (46,184) -->
+        <g transform="translate(46,184)"><g class="bi" style="animation-delay:1.62s">
+          <ellipse transform="rotate(20)"  cx="0" cy="-8" rx="4.5" ry="7" fill="#F4E4E8" stroke="#CC8090" stroke-width=".5"/>
+          <ellipse transform="rotate(92)"  cx="0" cy="-8" rx="4.5" ry="7" fill="#FAF0F2" stroke="#CC8090" stroke-width=".5"/>
+          <ellipse transform="rotate(164)" cx="0" cy="-8" rx="4.5" ry="7" fill="#F4E4E8" stroke="#CC8090" stroke-width=".5"/>
+          <ellipse transform="rotate(236)" cx="0" cy="-8" rx="4.5" ry="7" fill="#FAF0F2" stroke="#CC8090" stroke-width=".5"/>
+          <ellipse transform="rotate(308)" cx="0" cy="-8" rx="4.5" ry="7" fill="#F4E4E8" stroke="#CC8090" stroke-width=".5"/>
+          <line transform="rotate(20)"  y1="-3" y2="-11" stroke="#CC8090" stroke-width=".55" stroke-linecap="round"/>
+          <line transform="rotate(92)"  y1="-3" y2="-11" stroke="#CC8090" stroke-width=".55" stroke-linecap="round"/>
+          <line transform="rotate(164)" y1="-3" y2="-11" stroke="#CC8090" stroke-width=".55" stroke-linecap="round"/>
+          <line transform="rotate(236)" y1="-3" y2="-11" stroke="#CC8090" stroke-width=".55" stroke-linecap="round"/>
+          <line transform="rotate(308)" y1="-3" y2="-11" stroke="#CC8090" stroke-width=".55" stroke-linecap="round"/>
+          <circle r="3" fill="#F5D870"/><circle r="1.5" fill="#D4A840"/>
+        </g></g>
+
+        <!-- Blossom 6 — main branch mid (158,148) -->
+        <g transform="translate(158,148)"><g class="bi" style="animation-delay:1.68s">
+          <ellipse transform="rotate(5)"   cx="0" cy="-9" rx="5" ry="7.5" fill="#FAF0F2" stroke="#CC8090" stroke-width=".5"/>
+          <ellipse transform="rotate(77)"  cx="0" cy="-9" rx="5" ry="7.5" fill="#F4E4E8" stroke="#CC8090" stroke-width=".5"/>
+          <ellipse transform="rotate(149)" cx="0" cy="-9" rx="5" ry="7.5" fill="#FAF0F2" stroke="#CC8090" stroke-width=".5"/>
+          <ellipse transform="rotate(221)" cx="0" cy="-9" rx="5" ry="7.5" fill="#F4E4E8" stroke="#CC8090" stroke-width=".5"/>
+          <ellipse transform="rotate(293)" cx="0" cy="-9" rx="5" ry="7.5" fill="#FAF0F2" stroke="#CC8090" stroke-width=".5"/>
+          <line transform="rotate(5)"   y1="-3" y2="-12" stroke="#CC8090" stroke-width=".6" stroke-linecap="round"/>
+          <line transform="rotate(77)"  y1="-3" y2="-12" stroke="#CC8090" stroke-width=".6" stroke-linecap="round"/>
+          <line transform="rotate(149)" y1="-3" y2="-12" stroke="#CC8090" stroke-width=".6" stroke-linecap="round"/>
+          <line transform="rotate(221)" y1="-3" y2="-12" stroke="#CC8090" stroke-width=".6" stroke-linecap="round"/>
+          <line transform="rotate(293)" y1="-3" y2="-12" stroke="#CC8090" stroke-width=".6" stroke-linecap="round"/>
+          <circle r="3.5" fill="#F5D870"/><circle r="1.8" fill="#D4A840"/>
+        </g></g>
+
+        <!-- Blossom 7 — lower main (98,240) -->
+        <g transform="translate(98,240)"><g class="bi" style="animation-delay:1.74s">
+          <ellipse transform="rotate(25)"  cx="0" cy="-9" rx="5" ry="7.5" fill="#F4E4E8" stroke="#CC8090" stroke-width=".5"/>
+          <ellipse transform="rotate(97)"  cx="0" cy="-9" rx="5" ry="7.5" fill="#FAF0F2" stroke="#CC8090" stroke-width=".5"/>
+          <ellipse transform="rotate(169)" cx="0" cy="-9" rx="5" ry="7.5" fill="#F4E4E8" stroke="#CC8090" stroke-width=".5"/>
+          <ellipse transform="rotate(241)" cx="0" cy="-9" rx="5" ry="7.5" fill="#FAF0F2" stroke="#CC8090" stroke-width=".5"/>
+          <ellipse transform="rotate(313)" cx="0" cy="-9" rx="5" ry="7.5" fill="#F4E4E8" stroke="#CC8090" stroke-width=".5"/>
+          <line transform="rotate(25)"  y1="-3" y2="-12" stroke="#CC8090" stroke-width=".6" stroke-linecap="round"/>
+          <line transform="rotate(97)"  y1="-3" y2="-12" stroke="#CC8090" stroke-width=".6" stroke-linecap="round"/>
+          <line transform="rotate(169)" y1="-3" y2="-12" stroke="#CC8090" stroke-width=".6" stroke-linecap="round"/>
+          <line transform="rotate(241)" y1="-3" y2="-12" stroke="#CC8090" stroke-width=".6" stroke-linecap="round"/>
+          <line transform="rotate(313)" y1="-3" y2="-12" stroke="#CC8090" stroke-width=".6" stroke-linecap="round"/>
+          <circle r="3.5" fill="#F5D870"/><circle r="1.8" fill="#D4A840"/>
+        </g></g>
+
+        <!-- Blossom 8 — right branch mid (180,110) -->
+        <g transform="translate(180,110)"><g class="bi" style="animation-delay:1.80s">
+          <ellipse transform="rotate(12)"  cx="0" cy="-8" rx="4.5" ry="7" fill="#FAF0F2" stroke="#CC8090" stroke-width=".5"/>
+          <ellipse transform="rotate(84)"  cx="0" cy="-8" rx="4.5" ry="7" fill="#F4E4E8" stroke="#CC8090" stroke-width=".5"/>
+          <ellipse transform="rotate(156)" cx="0" cy="-8" rx="4.5" ry="7" fill="#FAF0F2" stroke="#CC8090" stroke-width=".5"/>
+          <ellipse transform="rotate(228)" cx="0" cy="-8" rx="4.5" ry="7" fill="#F4E4E8" stroke="#CC8090" stroke-width=".5"/>
+          <ellipse transform="rotate(300)" cx="0" cy="-8" rx="4.5" ry="7" fill="#FAF0F2" stroke="#CC8090" stroke-width=".5"/>
+          <line transform="rotate(12)"  y1="-3" y2="-11" stroke="#CC8090" stroke-width=".55" stroke-linecap="round"/>
+          <line transform="rotate(84)"  y1="-3" y2="-11" stroke="#CC8090" stroke-width=".55" stroke-linecap="round"/>
+          <line transform="rotate(156)" y1="-3" y2="-11" stroke="#CC8090" stroke-width=".55" stroke-linecap="round"/>
+          <line transform="rotate(228)" y1="-3" y2="-11" stroke="#CC8090" stroke-width=".55" stroke-linecap="round"/>
+          <line transform="rotate(300)" y1="-3" y2="-11" stroke="#CC8090" stroke-width=".55" stroke-linecap="round"/>
+          <circle r="3" fill="#F5D870"/><circle r="1.5" fill="#D4A840"/>
+        </g></g>
+
+        <!-- BUDS (closed flowers) -->
+        <!-- Bud 1 near (184,34) -->
+        <g transform="translate(184,34) rotate(-25)"><g class="bi" style="animation-delay:1.90s">
+          <path d="M0,0 C-4,-2 -5,-11 0,-14 C5,-11 4,-2 0,0 Z" fill="#EABCC0" stroke="#CC8090" stroke-width=".6"/>
+          <path d="M-2,0 C-4,3 -3,6 0,7 C3,6 4,3 2,0 Z" fill="#8AB878" opacity=".65"/>
+          <circle cx="0" cy="-14" r="2" fill="#EABCC0"/>
+        </g></g>
+        <!-- Bud 2 near (278,50) -->
+        <g transform="translate(278,50) rotate(10)"><g class="bi" style="animation-delay:1.95s">
+          <path d="M0,0 C-3.5,-2 -4.5,-10 0,-12 C4.5,-10 3.5,-2 0,0 Z" fill="#F4D0D4" stroke="#CC8090" stroke-width=".6"/>
+          <path d="M-1.8,0 C-3.5,3 -2.5,5 0,6 C2.5,5 3.5,3 1.8,0 Z" fill="#8AB878" opacity=".6"/>
+        </g></g>
+        <!-- Bud 3 near left (44,162) -->
+        <g transform="translate(44,162) rotate(20)"><g class="bi" style="animation-delay:2.00s">
+          <path d="M0,0 C-3.5,-2 -4,-10 0,-12 C4,-10 3.5,-2 0,0 Z" fill="#EABCC0" stroke="#CC8090" stroke-width=".6"/>
+          <path d="M-1.8,0 C-3.5,3 -2.5,5 0,6 C2.5,5 3.5,3 1.8,0 Z" fill="#8AB878" opacity=".6"/>
+        </g></g>
+        <!-- Bud 4 near (248,92) -->
+        <g transform="translate(248,92) rotate(5)"><g class="bi" style="animation-delay:2.05s">
+          <path d="M0,0 C-3,-2 -4,-9 0,-11 C4,-9 3,-2 0,0 Z" fill="#F4D0D4" stroke="#CC8090" stroke-width=".6"/>
+          <path d="M-1.5,0 C-3,3 -2,5 0,6 C2,5 3,3 1.5,0 Z" fill="#8AB878" opacity=".6"/>
+        </g></g>
+
+        <!-- Scatter dots (fallen petals / atmospheric) -->
+        <circle cx="140" cy="310" r="2.5" fill="#EABCC0" opacity=".35"/>
+        <circle cx="168" cy="340" r="2"   fill="#F4D0D4" opacity=".3"/>
+        <circle cx="52"  cy="320" r="2"   fill="#EABCC0" opacity=".28"/>
+        <circle cx="240" cy="180" r="2.5" fill="#BAD4E8" opacity=".3"/>
+        <circle cx="22"  cy="140" r="2"   fill="#BAD4E8" opacity=".25"/>
+        <circle cx="285" cy="130" r="3"   fill="#BAD4E8" opacity=".2"/>
+
+      </svg>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <span>scroll</span>
+    <svg class="arr-dn" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2.5"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="s-sep">
+  <div class="s-label fu">
+    <!-- small blossom icon -->
+    <svg width="13" height="13" viewBox="-6.5 -6.5 13 13" fill="none">
+      <ellipse transform="rotate(0)"   cx="0" cy="-4.5" rx="2.5" ry="3.5" fill="#EABCC0"/>
+      <ellipse transform="rotate(72)"  cx="0" cy="-4.5" rx="2.5" ry="3.5" fill="#F4D0D4"/>
+      <ellipse transform="rotate(144)" cx="0" cy="-4.5" rx="2.5" ry="3.5" fill="#EABCC0"/>
+      <ellipse transform="rotate(216)" cx="0" cy="-4.5" rx="2.5" ry="3.5" fill="#F4D0D4"/>
+      <ellipse transform="rotate(288)" cx="0" cy="-4.5" rx="2.5" ry="3.5" fill="#EABCC0"/>
+      <circle r="2" fill="#F5D870"/>
+    </svg>
+    关于我
+  </div>
+  <div class="about-inner">
+    <h2 class="s-h fu">深入模型内部，<br><span class="lt">从数据到对齐的全链路实践</span></h2>
+    <p class="fu d1">我是 <strong>林晓晨</strong>，一名专注于大语言模型训练的资深 AI 训练师。三年来系统参与了国内头部 LLM 产品从 <strong>SFT 冷启动</strong>到 <strong>RLHF 对齐</strong>的完整训练周期，累计构建高质量标注数据逾 50,000 条。</p>
+    <p class="fu d2">我相信，模型的能力边界由数据质量决定，而数据质量由对任务的深刻理解决定。好的 AI 训练师既是工程师，也是语言学家，更是用户的代言人。</p>
+    <div class="stats fu d3">
+      <div class="stat"><div class="stat-n" data-target="50" data-suf="K+">0</div><div class="stat-l">标注数据条数</div></div>
+      <div class="stat"><div class="stat-n" data-target="3" data-suf=" 年">0</div><div class="stat-l">深度从业经验</div></div>
+      <div class="stat"><div class="stat-n" data-target="8" data-suf="">0</div><div class="stat-l">合作项目</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOSSOM DIVIDER -->
+<div class="blossom-div fu">
+  <svg width="210" height="36" viewBox="0 0 210 36" fill="none">
+    <line x1="0" y1="18" x2="78" y2="18" stroke="#B8CCDC" stroke-width="1"/>
+    <!-- tiny branch with two blooms -->
+    <path d="M82,18 C88,14 94,11 100,10 C106,9 112,11 118,10 C124,9 130,14 136,18" stroke="#2C1608" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+    <!-- bloom 1 at (100,10) -->
+    <g transform="translate(100,10)">
+      <ellipse transform="rotate(0)"   cx="0" cy="-4.5" rx="2.8" ry="3.8" fill="#FAF0F2" stroke="#CC8090" stroke-width=".4"/>
+      <ellipse transform="rotate(72)"  cx="0" cy="-4.5" rx="2.8" ry="3.8" fill="#F4E4E8" stroke="#CC8090" stroke-width=".4"/>
+      <ellipse transform="rotate(144)" cx="0" cy="-4.5" rx="2.8" ry="3.8" fill="#FAF0F2" stroke="#CC8090" stroke-width=".4"/>
+      <ellipse transform="rotate(216)" cx="0" cy="-4.5" rx="2.8" ry="3.8" fill="#F4E4E8" stroke="#CC8090" stroke-width=".4"/>
+      <ellipse transform="rotate(288)" cx="0" cy="-4.5" rx="2.8" ry="3.8" fill="#FAF0F2" stroke="#CC8090" stroke-width=".4"/>
+      <circle r="2.2" fill="#F5D870"/>
+    </g>
+    <!-- bloom 2 at (118,10) -->
+    <g transform="translate(118,10)">
+      <ellipse transform="rotate(36)"  cx="0" cy="-4.5" rx="2.8" ry="3.8" fill="#F4E4E8" stroke="#CC8090" stroke-width=".4"/>
+      <ellipse transform="rotate(108)" cx="0" cy="-4.5" rx="2.8" ry="3.8" fill="#FAF0F2" stroke="#CC8090" stroke-width=".4"/>
+      <ellipse transform="rotate(180)" cx="0" cy="-4.5" rx="2.8" ry="3.8" fill="#F4E4E8" stroke="#CC8090" stroke-width=".4"/>
+      <ellipse transform="rotate(252)" cx="0" cy="-4.5" rx="2.8" ry="3.8" fill="#FAF0F2" stroke="#CC8090" stroke-width=".4"/>
+      <ellipse transform="rotate(324)" cx="0" cy="-4.5" rx="2.8" ry="3.8" fill="#F4E4E8" stroke="#CC8090" stroke-width=".4"/>
+      <circle r="2.2" fill="#F5D870"/>
+    </g>
+    <line x1="138" y1="18" x2="210" y2="18" stroke="#B8CCDC" stroke-width="1"/>
+  </svg>
+</div>
+
+<!-- METHODS -->
+<section id="methods" class="s-sep">
+  <div class="s-label fu">
+    <svg width="13" height="13" viewBox="-6.5 -6.5 13 13" fill="none">
+      <ellipse transform="rotate(0)"   cx="0" cy="-4.5" rx="2.5" ry="3.5" fill="#EABCC0"/>
+      <ellipse transform="rotate(72)"  cx="0" cy="-4.5" rx="2.5" ry="3.5" fill="#F4D0D4"/>
+      <ellipse transform="rotate(144)" cx="0" cy="-4.5" rx="2.5" ry="3.5" fill="#EABCC0"/>
+      <ellipse transform="rotate(216)" cx="0" cy="-4.5" rx="2.5" ry="3.5" fill="#F4D0D4"/>
+      <ellipse transform="rotate(288)" cx="0" cy="-4.5" rx="2.5" ry="3.5" fill="#EABCC0"/>
+      <circle r="2" fill="#F5D870"/>
+    </svg>
+    核心方法论
+  </div>
+  <h2 class="s-h fu">我所掌握的<br><span class="lt">训练技术栈</span></h2>
+  <div class="m-grid">
+
+    <div class="m-card fu">
+      <!-- card corner blossom bg -->
+      <svg class="cb" width="72" height="72" viewBox="-36 -36 72 72" fill="none">
+        <path d="M-36,36 C-20,18 -8,6 0,0" stroke="#2C1608" stroke-width="1.2" stroke-linecap="round"/>
+        <ellipse transform="rotate(0)"   cx="0" cy="-5" rx="3.2" ry="4.5" fill="#FAF0F2"/>
+        <ellipse transform="rotate(72)"  cx="0" cy="-5" rx="3.2" ry="4.5" fill="#F4E4E8"/>
+        <ellipse transform="rotate(144)" cx="0" cy="-5" rx="3.2" ry="4.5" fill="#FAF0F2"/>
+        <ellipse transform="rotate(216)" cx="0" cy="-5" rx="3.2" ry="4.5" fill="#F4E4E8"/>
+        <ellipse transform="rotate(288)" cx="0" cy="-5" rx="3.2" ry="4.5" fill="#FAF0F2"/>
+        <circle r="2.5" fill="#F5D870"/>
+      </svg>
+      <span class="m-icon">🎯</span>
+      <div class="m-code">SFT</div>
+      <div class="m-name">监督微调</div>
+      <p class="m-desc">以高质量人工标注数据集引导基础模型学习特定任务映射，奠定指令遵循与任务对齐的基础。数据质量是这一阶段的生命线。</p>
+      <div class="m-tags"><span class="m-tag">指令跟随</span><span class="m-tag">数据构造</span><span class="m-tag">任务对齐</span></div>
+    </div>
+
+    <div class="m-card fu d1">
+      <svg class="cb" width="72" height="72" viewBox="-36 -36 72 72" fill="none">
+        <path d="M-36,36 C-20,18 -8,6 0,0" stroke="#2C1608" stroke-width="1.2" stroke-linecap="round"/>
+        <ellipse transform="rotate(20)"  cx="0" cy="-5" rx="3.2" ry="4.5" fill="#F4E4E8"/>
+        <ellipse transform="rotate(92)"  cx="0" cy="-5" rx="3.2" ry="4.5" fill="#FAF0F2"/>
+        <ellipse transform="rotate(164)" cx="0" cy="-5" rx="3.2" ry="4.5" fill="#F4E4E8"/>
+        <ellipse transform="rotate(236)" cx="0" cy="-5" rx="3.2" ry="4.5" fill="#FAF0F2"/>
+        <ellipse transform="rotate(308)" cx="0" cy="-5" rx="3.2" ry="4.5" fill="#F4E4E8"/>
+        <circle r="2.5" fill="#F5D870"/>
+      </svg>
+      <span class="m-icon">⭐</span>
+      <div class="m-code">RM</div>
+      <div class="m-name">奖励建模</div>
+      <p class="m-desc">基于大量人类偏好对比数据，训练能精准评估模型输出优劣的评分模型，为后续强化学习提供可靠的奖励信号。</p>
+      <div class="m-tags"><span class="m-tag">偏好数据</span><span class="m-tag">排序标注</span><span class="m-tag">奖励校准</span></div>
+    </div>
+
+    <div class="m-card fu d2">
+      <svg class="cb" width="72" height="72" viewBox="-36 -36 72 72" fill="none">
+        <path d="M-36,36 C-20,18 -8,6 0,0" stroke="#2C1608" stroke-width="1.2" stroke-linecap="round"/>
+        <ellipse transform="rotate(0)"   cx="0" cy="-5" rx="3.2" ry="4.5" fill="#FAF0F2"/>
+        <ellipse transform="rotate(72)"  cx="0" cy="-5" rx="3.2" ry="4.5" fill="#F4E4E8"/>
+        <ellipse transform="rotate(144)" cx="0" cy="-5" rx="3.2" ry="4.5" fill="#FAF0F2"/>
+        <ellipse transform="rotate(216)" cx="0" cy="-5" rx="3.2" ry="4.5" fill="#F4E4E8"/>
+        <ellipse transform="rotate(288)" cx="0" cy="-5" rx="3.2" ry="4.5" fill="#FAF0F2"/>
+        <circle r="2.5" fill="#F5D870"/>
+      </svg>
+      <span class="m-icon">🔄</span>
+      <div class="m-code">PPO</div>
+      <div class="m-name">近端策略优化</div>
+      <p class="m-desc">以奖励模型为反馈信号，通过强化学习迭代优化语言模型生成策略，在保持流畅性的同时实现深度行为对齐。</p>
+      <div class="m-tags"><span class="m-tag">强化学习</span><span class="m-tag">RLHF</span><span class="m-tag">策略优化</span></div>
+    </div>
+
+    <div class="m-card fu">
+      <svg class="cb" width="72" height="72" viewBox="-36 -36 72 72" fill="none">
+        <path d="M-36,36 C-20,18 -8,6 0,0" stroke="#2C1608" stroke-width="1.2" stroke-linecap="round"/>
+        <ellipse transform="rotate(10)"  cx="0" cy="-5" rx="3.2" ry="4.5" fill="#F4E4E8"/>
+        <ellipse transform="rotate(82)"  cx="0" cy="-5" rx="3.2" ry="4.5" fill="#FAF0F2"/>
+        <ellipse transform="rotate(154)" cx="0" cy="-5" rx="3.2" ry="4.5" fill="#F4E4E8"/>
+        <ellipse transform="rotate(226)" cx="0" cy="-5" rx="3.2" ry="4.5" fill="#FAF0F2"/>
+        <ellipse transform="rotate(298)" cx="0" cy="-5" rx="3.2" ry="4.5" fill="#F4E4E8"/>
+        <circle r="2.5" fill="#F5D870"/>
+      </svg>
+      <span class="m-icon">🔍</span>
+      <div class="m-code">RAG</div>
+      <div class="m-name">检索增强生成</div>
+      <p class="m-desc">将外部知识库与生成模型结合，使模型能实时检索并引用准确信息，有效缓解幻觉问题，显著拓展知识边界。</p>
+      <div class="m-tags"><span class="m-tag">知识库</span><span class="m-tag">向量检索</span><span class="m-tag">幻觉缓解</span></div>
+    </div>
+
+    <div class="m-card fu d1">
+      <svg class="cb" width="72" height="72" viewBox="-36 -36 72 72" fill="none">
+        <path d="M-36,36 C-20,18 -8,6 0,0" stroke="#2C1608" stroke-width="1.2" stroke-linecap="round"/>
+        <ellipse transform="rotate(0)"   cx="0" cy="-5" rx="3.2" ry="4.5" fill="#FAF0F2"/>
+        <ellipse transform="rotate(72)"  cx="0" cy="-5" rx="3.2" ry="4.5" fill="#F4E4E8"/>
+        <ellipse transform="rotate(144)" cx="0" cy="-5" rx="3.2" ry="4.5" fill="#FAF0F2"/>
+        <ellipse transform="rotate(216)" cx="0" cy="-5" rx="3.2" ry="4.5" fill="#F4E4E8"/>
+        <ellipse transform="rotate(288)" cx="0" cy="-5" rx="3.2" ry="4.5" fill="#FAF0F2"/>
+        <circle r="2.5" fill="#F5D870"/>
+      </svg>
+      <span class="m-icon">📊</span>
+      <div class="m-code">DPO</div>
+      <div class="m-name">直接偏好优化</div>
+      <p class="m-desc">跳过独立奖励模型，直接从人类偏好对比数据中优化策略，在保持对齐效果的同时大幅提升训练效率与稳定性。</p>
+      <div class="m-tags"><span class="m-tag">偏好学习</span><span class="m-tag">训练高效</span><span class="m-tag">无 RM 依赖</span></div>
+    </div>
+
+    <div class="m-card fu d2">
+      <svg class="cb" width="72" height="72" viewBox="-36 -36 72 72" fill="none">
+        <path d="M-36,36 C-20,18 -8,6 0,0" stroke="#2C1608" stroke-width="1.2" stroke-linecap="round"/>
+        <ellipse transform="rotate(25)"  cx="0" cy="-5" rx="3.2" ry="4.5" fill="#F4E4E8"/>
+        <ellipse transform="rotate(97)"  cx="0" cy="-5" rx="3.2" ry="4.5" fill="#FAF0F2"/>
+        <ellipse transform="rotate(169)" cx="0" cy="-5" rx="3.2" ry="4.5" fill="#F4E4E8"/>
+        <ellipse transform="rotate(241)" cx="0" cy="-5" rx="3.2" ry="4.5" fill="#FAF0F2"/>
+        <ellipse transform="rotate(313)" cx="0" cy="-5" rx="3.2" ry="4.5" fill="#F4E4E8"/>
+        <circle r="2.5" fill="#F5D870"/>
+      </svg>
+      <span class="m-icon">✍️</span>
+      <div class="m-code">DATA</div>
+      <div class="m-name">数据标注与质控</div>
+      <p class="m-desc">从任务定义、标注规范制定到多轮质检审查的全流程把控，构建真正驱动模型进步的黄金数据集。</p>
+      <div class="m-tags"><span class="m-tag">规范设计</span><span class="m-tag">质量审查</span><span class="m-tag">数据清洗</span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- WORKFLOW -->
+<section id="workflow" class="s-sep">
+  <div class="s-label fu">
+    <svg width="13" height="13" viewBox="-6.5 -6.5 13 13" fill="none">
+      <ellipse transform="rotate(0)"   cx="0" cy="-4.5" rx="2.5" ry="3.5" fill="#EABCC0"/>
+      <ellipse transform="rotate(72)"  cx="0" cy="-4.5" rx="2.5" ry="3.5" fill="#F4D0D4"/>
+      <ellipse transform="rotate(144)" cx="0" cy="-4.5" rx="2.5" ry="3.5" fill="#EABCC0"/>
+      <ellipse transform="rotate(216)" cx="0" cy="-4.5" rx="2.5" ry="3.5" fill="#F4D0D4"/>
+      <ellipse transform="rotate(288)" cx="0" cy="-4.5" rx="2.5" ry="3.5" fill="#EABCC0"/>
+      <circle r="2" fill="#F5D870"/>
+    </svg>
+    工作流程
+  </div>
+  <h2 class="s-h fu">从任务到模型，<br><span class="lt">系统性的训练方法论</span></h2>
+  <div class="wf-steps fu">
+    <div class="wf-step"><div class="wf-dot">📋</div><div><div class="wf-label">任务定义</div><div class="wf-sub">明确目标行为<br>设计评估维度</div></div></div>
+    <div class="wf-step"><div class="wf-dot">✍️</div><div><div class="wf-label">数据构建</div><div class="wf-sub">标注规范设计<br>质量把控审查</div></div></div>
+    <div class="wf-step"><div class="wf-dot">🔧</div><div><div class="wf-label">SFT 训练</div><div class="wf-sub">监督微调<br>基础能力奠基</div></div></div>
+    <div class="wf-step"><div class="wf-dot">⭐</div><div><div class="wf-label">偏好对齐</div><div class="wf-sub">RM / DPO / PPO<br>行为精细调整</div></div></div>
+    <div class="wf-step"><div class="wf-dot">🧪</div><div><div class="wf-label">评估迭代</div><div class="wf-sub">红队测试<br>持续优化闭环</div></div></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="s-sep">
+  <div class="contact-box fu">
+    <div class="c-orn">
+      <!-- blossom branch ornament -->
+      <svg width="160" height="44" viewBox="0 0 160 44" fill="none">
+        <path d="M80,42 C60,36 44,28 32,20 C20,12 18,6 24,4 C30,2 44,8 58,18 C68,24 74,32 80,42 Z" fill="#F4E4E8" stroke="#CC8090" stroke-width="1"/>
+        <path d="M80,42 C100,36 116,28 128,20 C140,12 142,6 136,4 C130,2 116,8 102,18 C92,24 86,32 80,42 Z" fill="#F4E4E8" stroke="#CC8090" stroke-width="1"/>
+        <line x1="80" y1="42" x2="80" y2="4" stroke="#B8C8B0" stroke-width="1" stroke-linecap="round"/>
+        <!-- top blossom -->
+        <g transform="translate(80,4)">
+          <ellipse transform="rotate(0)"   cx="0" cy="-5" rx="3" ry="4.5" fill="#FAF0F2" stroke="#CC8090" stroke-width=".4"/>
+          <ellipse transform="rotate(72)"  cx="0" cy="-5" rx="3" ry="4.5" fill="#F4E4E8" stroke="#CC8090" stroke-width=".4"/>
+          <ellipse transform="rotate(144)" cx="0" cy="-5" rx="3" ry="4.5" fill="#FAF0F2" stroke="#CC8090" stroke-width=".4"/>
+          <ellipse transform="rotate(216)" cx="0" cy="-5" rx="3" ry="4.5" fill="#F4E4E8" stroke="#CC8090" stroke-width=".4"/>
+          <ellipse transform="rotate(288)" cx="0" cy="-5" rx="3" ry="4.5" fill="#FAF0F2" stroke="#CC8090" stroke-width=".4"/>
+          <circle r="2.5" fill="#F5D870"/>
+        </g>
+        <!-- side blossoms -->
+        <g transform="translate(36,5)">
+          <ellipse transform="rotate(18)"  cx="0" cy="-4" rx="2.5" ry="3.5" fill="#EABCC0"/>
+          <ellipse transform="rotate(90)"  cx="0" cy="-4" rx="2.5" ry="3.5" fill="#F4D0D4"/>
+          <ellipse transform="rotate(162)" cx="0" cy="-4" rx="2.5" ry="3.5" fill="#EABCC0"/>
+          <ellipse transform="rotate(234)" cx="0" cy="-4" rx="2.5" ry="3.5" fill="#F4D0D4"/>
+          <ellipse transform="rotate(306)" cx="0" cy="-4" rx="2.5" ry="3.5" fill="#EABCC0"/>
+          <circle r="2" fill="#F5D870"/>
+        </g>
+        <g transform="translate(124,5)">
+          <ellipse transform="rotate(0)"   cx="0" cy="-4" rx="2.5" ry="3.5" fill="#F4D0D4"/>
+          <ellipse transform="rotate(72)"  cx="0" cy="-4" rx="2.5" ry="3.5" fill="#EABCC0"/>
+          <ellipse transform="rotate(144)" cx="0" cy="-4" rx="2.5" ry="3.5" fill="#F4D0D4"/>
+          <ellipse transform="rotate(216)" cx="0" cy="-4" rx="2.5" ry="3.5" fill="#EABCC0"/>
+          <ellipse transform="rotate(288)" cx="0" cy="-4" rx="2.5" ry="3.5" fill="#F4D0D4"/>
+          <circle r="2" fill="#F5D870"/>
+        </g>
+      </svg>
+    </div>
+    <h2>期待与你合作</h2>
+    <p>如果你正在推进大模型训练项目，需要在 SFT、RLHF 或 RAG 方向上寻求专业支持，欢迎随时联系。</p>
+    <div class="c-links">
+      <a href="mailto:xiaochen@example.com" class="c-link"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>发送邮件</a>
+      <a href="#" class="c-link"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>微信</a>
+      <a href="#" class="c-link"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>LinkedIn</a>
+      <a href="#" class="c-link"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>预约沟通</a>
+    </div>
+  </div>
+</section>
+</div>
+
+<footer>
+  <div class="foot-in">
+    <div class="foot-l">
+      <svg width="14" height="14" viewBox="-7 -7 14 14" fill="none">
+        <ellipse transform="rotate(0)"   cx="0" cy="-4.5" rx="2.5" ry="3.5" fill="#EABCC0"/>
+        <ellipse transform="rotate(72)"  cx="0" cy="-4.5" rx="2.5" ry="3.5" fill="#F4D0D4"/>
+        <ellipse transform="rotate(144)" cx="0" cy="-4.5" rx="2.5" ry="3.5" fill="#EABCC0"/>
+        <ellipse transform="rotate(216)" cx="0" cy="-4.5" rx="2.5" ry="3.5" fill="#F4D0D4"/>
+        <ellipse transform="rotate(288)" cx="0" cy="-4.5" rx="2.5" ry="3.5" fill="#EABCC0"/>
+        <circle r="2" fill="#F5D870"/>
+      </svg>
+      林晓晨 · AI 训练师
+    </div>
+    <div class="foot-r">© 2025 · 用心训练每一个模型</div>
+  </div>
+</footer>
+
+<script>
+const prog = document.getElementById('prog');
+window.addEventListener('scroll',()=>{
+  prog.style.width=(window.scrollY/(document.documentElement.scrollHeight-window.innerHeight)*100)+'%';
+},{passive:true});
+
+const rio=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');rio.unobserve(e.target);}});},{threshold:.1});
+document.querySelectorAll('.fu').forEach(f=>rio.observe(f));
+
+document.querySelectorAll('.m-card').forEach(c=>{
+  const mio=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');mio.unobserve(e.target);}});},{threshold:.25});
+  mio.observe(c);
+});
+
+function runCount(el,end,suf,dur){
+  let st=null;
+  (function step(ts){if(!st)st=ts;const p=Math.min((ts-st)/dur,1),e=1-Math.pow(1-p,3);
+  el.textContent=Math.round(e*end)+suf;if(p<1)requestAnimationFrame(step);})(performance.now());
+  setTimeout(()=>requestAnimationFrame(function step(ts){
+    if(!step.st)step.st=ts;const p=Math.min((ts-step.st)/dur,1),e=1-Math.pow(1-p,3);
+    el.textContent=Math.round(e*end)+suf;if(p<1)requestAnimationFrame(step);
+  }),0);
+}
+function runCount(el,end,suf,dur){let st=null;const step=ts=>{if(!st)st=ts;const p=Math.min((ts-st)/dur,1),ease=1-Math.pow(1-p,3);el.textContent=Math.round(ease*end)+suf;if(p<1)requestAnimationFrame(step);};requestAnimationFrame(step);}
+const cio=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('[data-target]').forEach(el=>runCount(el,+el.dataset.target,el.dataset.suf,1400));cio.unobserve(e.target);}});},{threshold:.5});
+document.querySelectorAll('.stats').forEach(s=>cio.observe(s));
+
+const nls={};document.querySelectorAll('[data-s]').forEach(a=>nls[a.dataset.s]=a);
+function updNav(){let cur='';['about','methods','workflow','contact'].forEach(id=>{const el=document.getElementById(id);if(el&&window.scrollY>=el.offsetTop-130)cur=id;});Object.entries(nls).forEach(([id,a])=>a.classList.toggle('act',id===cur));}
+window.addEventListener('scroll',updNav,{passive:true});
+</script>
+</body>
+</html>
